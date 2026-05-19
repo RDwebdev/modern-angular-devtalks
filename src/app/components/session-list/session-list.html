@@ -1,0 +1,74 @@
+<app-session-form />
+
+<app-session-filters />
+
+@if (sessionService.showDeleteToast()) {
+  <aside class="toast" aria-live="polite">Talk deleted</aside>
+}
+
+<section class="stats" aria-label="Session statistics">
+  <div>
+    <strong>{{ sessionService.totalFilteredSessions() }}</strong>
+    <span>Filtered sessions</span>
+  </div>
+  <div>
+    <strong>{{ sessionService.featuredSessions().length }}</strong>
+    <span>Featured</span>
+  </div>
+  <div class="actions">
+    <button
+      type="button"
+      class="seed-button"
+      [disabled]="sessionService.seeding() || sessionService.emptying()"
+      (click)="sessionService.seedDemoData()"
+    >
+      @if (sessionService.seeding()) {
+        Seeding...
+      } @else {
+        Seed Demo Data
+      }
+    </button>
+
+    <button
+      type="button"
+      class="empty-button"
+      [disabled]="sessionService.seeding() || sessionService.emptying()"
+      (click)="sessionService.emptyDemoData()"
+    >
+      @if (sessionService.emptying()) {
+        Emptying...
+      } @else {
+        Empty DB Data
+      }
+    </button>
+  </div>
+</section>
+
+@if (sessionService.loading()) {
+  <section class="state-grid" aria-label="Loading sessions">
+    @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+      <div class="skeleton"></div>
+    }
+  </section>
+} @else if (sessionService.error()) {
+  <section class="state-message error-state">
+    <p class="eyebrow">Firestore connection</p>
+    <h2>Unable to load sessions</h2>
+    <p>{{ sessionService.error() }}</p>
+  </section>
+} @else if (sessionService.filteredSessions().length === 0) {
+  <section class="state-message">
+    <p class="eyebrow">No sessions yet</p>
+    <h2>Start from an empty Firestore collection</h2>
+    <p>
+      Click Seed Demo Data to create the conference sessions and watch the UI
+      update in realtime.
+    </p>
+  </section>
+} @else {
+  <section class="sessions-grid" aria-label="Conference sessions">
+    @for (session of sessionService.filteredSessions(); track session.id) {
+      <app-session-card [session]="session" />
+    }
+  </section>
+}

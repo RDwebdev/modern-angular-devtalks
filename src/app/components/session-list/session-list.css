@@ -1,0 +1,163 @@
+:host {
+  display: grid;
+  gap: 22px;
+}
+
+.toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 20;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #166534;
+  background: #f0fdf4;
+  box-shadow: 0 18px 50px rgba(20, 35, 55, 0.14);
+  font-weight: 900;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, 1fr)) minmax(260px, auto);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.stats > div,
+.seed-button,
+.empty-button {
+  border-radius: 8px;
+  border: 1px solid #dce3ea;
+  background: #ffffff;
+}
+
+.stats > div {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+}
+
+strong {
+  color: #0f172a;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+span {
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.seed-button,
+.empty-button {
+  min-height: 58px;
+  padding: 0 22px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.seed-button {
+  color: #ffffff;
+  background: #0f172a;
+  border-color: #0f172a;
+}
+
+.seed-button:hover {
+  background: #1e293b;
+}
+
+.empty-button {
+  color: #be123c;
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+.empty-button:hover {
+  background: #ffe4e6;
+}
+
+.seed-button:disabled,
+.empty-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.sessions-grid,
+.state-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.skeleton {
+  min-height: 250px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #e2e8f0 0%, #f8fafc 45%, #e2e8f0 100%);
+  background-size: 220% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.state-message {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 58px 24px;
+  border: 1px solid #dce3ea;
+  border-radius: 8px;
+  color: #475569;
+  background: #ffffff;
+  text-align: center;
+}
+
+.state-message h2,
+.state-message p {
+  margin: 0;
+}
+
+.state-message h2 {
+  color: #0f172a;
+}
+
+.state-message p {
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  color: #0ea5e9;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.error-state .eyebrow {
+  color: #e11d48;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .toast {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    text-align: center;
+  }
+}

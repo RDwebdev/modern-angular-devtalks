@@ -1,12 +1,11 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { SessionList } from './components/session-list/session-list';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [SessionList],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('modern-angular-devtalks');
 }

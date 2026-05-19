@@ -1,0 +1,103 @@
+:host {
+  display: block;
+}
+
+.session-card {
+  height: 100%;
+  min-height: 250px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  padding: 22px;
+  border: 1px solid #dce3ea;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgba(20, 35, 55, 0.08);
+}
+
+.session-card.featured {
+  border-color: #f43f5e;
+  box-shadow: 0 20px 55px rgba(244, 63, 94, 0.16);
+}
+
+.session-card__topline,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.framework,
+.featured-badge,
+footer span {
+  width: fit-content;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.framework {
+  color: #2563eb;
+  background: #dbeafe;
+}
+
+.framework.angular {
+  color: #c026d3;
+  background: #fae8ff;
+}
+
+.featured-badge {
+  color: #be123c;
+  background: #ffe4e6;
+}
+
+h3 {
+  margin: 0;
+  color: #111827;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.speaker {
+  margin: -8px 0 0;
+  color: #475569;
+  font-weight: 700;
+}
+
+.description {
+  margin: 0;
+  color: #475569;
+  line-height: 1.6;
+}
+
+footer {
+  align-self: end;
+  margin-top: auto;
+  color: #334155;
+}
+
+footer span {
+  background: #f1f5f9;
+}
+
+.delete-button {
+  min-height: 40px;
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+  color: #be123c;
+  background: #fff1f2;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: #ffe4e6;
+}
+
+.delete-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}

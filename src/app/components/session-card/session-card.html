@@ -1,0 +1,33 @@
+<article class="session-card" [class.featured]="session().featured">
+  <div class="session-card__topline">
+    <span class="framework" [class.angular]="session().framework === 'Angular'">
+      {{ session().framework }}
+    </span>
+
+    @if (session().featured) {
+      <span class="featured-badge">Featured</span>
+    }
+  </div>
+
+  <h3>{{ session().title }}</h3>
+  <p class="speaker">{{ session().speaker }}</p>
+  <p class="description">{{ session().description }}</p>
+
+  <footer>
+    <span>{{ session().level }}</span>
+    <span>{{ session().duration }} min</span>
+  </footer>
+
+  <button
+    type="button"
+    class="delete-button"
+    [disabled]="sessionService.deletingIds().has(session().id)"
+    (click)="sessionService.deleteSession(session().id)"
+  >
+    @if (sessionService.deletingIds().has(session().id)) {
+      Deleting...
+    } @else {
+      Delete
+    }
+  </button>
+</article>

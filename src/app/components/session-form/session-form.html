@@ -1,0 +1,82 @@
+<section class="talk-form">
+  <div class="talk-form__heading">
+    <div>
+      <p class="eyebrow">Live CRUD</p>
+      <h2>Add a talk</h2>
+    </div>
+
+    <button type="button" class="toggle-button" (click)="toggleForm()">
+      @if (isOpen()) {
+        Collapse
+      } @else {
+        Expand
+      }
+    </button>
+  </div>
+
+  @if (showSuccess()) {
+    <p class="success-message">Talk added. Firestore realtime update received.</p>
+  }
+
+  @if (isOpen()) {
+    <form [formRoot]="talkForm" (submit)="addTalk(); $event.preventDefault()">
+      <label>
+        <span>Title</span>
+        <input
+          type="text"
+          placeholder="Modern Angular Workshop"
+          [formField]="talkForm.title"
+        />
+      </label>
+
+      <label>
+        <span>Speaker</span>
+        <input type="text" placeholder="Speaker name" [formField]="talkForm.speaker" />
+      </label>
+
+      <label>
+        <span>Framework</span>
+        <select [formField]="talkForm.framework">
+          <option value="Angular">Angular</option>
+          <option value="React">React</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Level</span>
+        <select [formField]="talkForm.level">
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Duration</span>
+        <input type="number" step="5" [formField]="talkForm.duration" />
+      </label>
+
+      <label class="featured">
+        <input type="checkbox" [formField]="talkForm.featured" />
+        <span>Featured talk</span>
+      </label>
+
+      <label class="description">
+        <span>Description</span>
+        <textarea
+          rows="3"
+          placeholder="Short abstract for the conference card"
+          [formField]="talkForm.description"
+        ></textarea>
+      </label>
+
+      <button type="submit" class="submit-button" [disabled]="!canSubmit()">
+        @if (saving()) {
+          Adding...
+        } @else {
+          Add Talk
+        }
+      </button>
+    </form>
+  }
+</section>

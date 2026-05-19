@@ -1,0 +1,44 @@
+<section class="filters" aria-label="Session filters">
+  <label>
+    <span>Search</span>
+    <input
+      type="search"
+      placeholder="Title, speaker or description"
+      [value]="sessionService.searchTerm()"
+      (input)="updateSearchTerm($event)"
+    />
+  </label>
+
+  <label>
+    <span>Framework</span>
+    <select
+      [value]="sessionService.selectedFramework()"
+      (change)="updateFramework($event)"
+    >
+      @for (framework of frameworks; track framework) {
+        <option [value]="framework">{{ framework }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>Level</span>
+    <select [value]="sessionService.selectedLevel()" (change)="updateLevel($event)">
+      @for (level of levels; track level) {
+        <option [value]="level">{{ level }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>Featured</span>
+    <select
+      [value]="sessionService.selectedFeatured()"
+      (change)="updateFeatured($event)"
+    >
+      @for (featured of featuredOptions; track featured) {
+        <option [value]="featured">{{ featured }}</option>
+      }
+    </select>
+  </label>
+</section>
